@@ -1,0 +1,27 @@
+{
+  "context": "This criteria evaluates correct use of langchain-core's tool definition primitives to create properly structured tools that agents can call. The solver must use the @tool decorator and StructuredTool to define tools with appropriate schemas, names, and descriptions.",
+  "type": "weighted_checklist",
+  "capability_tested": "Tool Definition and Creation",
+  "checklist": [
+    {
+      "name": "@tool decorator usage",
+      "description": "The `@tool` decorator from `langchain_core.tools` is applied to `add_numbers`, making it a proper `BaseTool` instance with name, description, and args_schema.",
+      "max_score": 25
+    },
+    {
+      "name": "StructuredTool usage",
+      "description": "`StructuredTool.from_function()` or equivalent structured tool factory is used to create `multiply_numbers`.",
+      "max_score": 25
+    },
+    {
+      "name": "Correct invoke results",
+      "description": "Both tools return the correct numeric results when invoked with the test inputs.",
+      "max_score": 25
+    },
+    {
+      "name": "Tool metadata correct",
+      "description": "Both tools have the correct `.name`, `.description`, and `.args_schema` (Pydantic model with `a` and `b` fields).",
+      "max_score": 25
+    }
+  ]
+}

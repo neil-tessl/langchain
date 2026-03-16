@@ -1,0 +1,27 @@
+{
+  "context": "This criteria evaluates correct use of ConfigurableField and with_config() to make Runnable fields overridable at runtime. The solver must declare configurable fields on a RunnableSerializable subclass and demonstrate that with_config() can override them without modifying the original instance.",
+  "type": "weighted_checklist",
+  "capability_tested": "Configurable Fields and Runtime Configuration",
+  "checklist": [
+    {
+      "name": "ConfigurableField declarations",
+      "description": "The `prefix` and `suffix` fields are declared as `ConfigurableField` instances with appropriate `id` values inside the class or via `configurable_fields()`.",
+      "max_score": 30
+    },
+    {
+      "name": "with_config() override works",
+      "description": "Calling `.with_config(configurable={\"prefix\": \"...\", \"suffix\": \"...\"})` on the formatter produces a new runnable that uses the overridden values when invoked.",
+      "max_score": 30
+    },
+    {
+      "name": "Default values respected",
+      "description": "When invoked without any config override, the formatter returns the input unchanged (empty prefix and suffix).",
+      "max_score": 20
+    },
+    {
+      "name": "Instance isolation",
+      "description": "Two separately configured instances of the same formatter produce independent outputs; configuring one does not affect the other.",
+      "max_score": 20
+    }
+  ]
+}

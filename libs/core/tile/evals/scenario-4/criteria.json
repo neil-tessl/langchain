@@ -1,0 +1,27 @@
+{
+  "context": "This criteria evaluates correct use of RunnableParallel to execute multiple named computations on the same input simultaneously and aggregate results into a dictionary. The solver must use the package's parallel execution primitive rather than calling functions individually.",
+  "type": "weighted_checklist",
+  "capability_tested": "RunnableParallel - Parallel Execution",
+  "checklist": [
+    {
+      "name": "RunnableParallel usage",
+      "description": "`RunnableParallel` (or equivalent dict-based parallel construction in a chain) is used to define the four named computation steps, not manual function calls.",
+      "max_score": 35
+    },
+    {
+      "name": "Four named keys",
+      "description": "The parallel map defines exactly four named outputs: `word_count`, `char_count`, `uppercase`, and `reversed`.",
+      "max_score": 20
+    },
+    {
+      "name": "Correct output values",
+      "description": "Both test cases return dictionaries with all four keys having correct computed values.",
+      "max_score": 30
+    },
+    {
+      "name": "Single invoke call",
+      "description": "The analysis is performed with a single `.invoke()` call on the parallel runnable, not by calling each step separately.",
+      "max_score": 15
+    }
+  ]
+}

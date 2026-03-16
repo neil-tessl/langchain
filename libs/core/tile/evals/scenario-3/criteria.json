@@ -1,0 +1,27 @@
+{
+  "context": "This criteria evaluates correct use of langchain-core's typed message classes to build structured chat conversations. The solver must use the appropriate message classes (HumanMessage, AIMessage, SystemMessage, ToolMessage) rather than generic objects or plain dicts.",
+  "type": "weighted_checklist",
+  "capability_tested": "Message Types and Construction",
+  "checklist": [
+    {
+      "name": "Correct message classes used",
+      "description": "`HumanMessage`, `AIMessage`, and `SystemMessage` are imported and used for the respective roles, not generic base classes or plain dicts.",
+      "max_score": 35
+    },
+    {
+      "name": "ToolMessage construction",
+      "description": "`ToolMessage` is used in `make_tool_result` with both `content` and `tool_call_id` attributes set correctly.",
+      "max_score": 30
+    },
+    {
+      "name": "Correct content values",
+      "description": "All test cases produce message objects with `.content` matching the input text exactly.",
+      "max_score": 20
+    },
+    {
+      "name": "List return for build_conversation",
+      "description": "`build_conversation` returns a list of message objects in the same order as the input turns.",
+      "max_score": 15
+    }
+  ]
+}

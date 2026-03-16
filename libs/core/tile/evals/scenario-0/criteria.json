@@ -1,0 +1,27 @@
+{
+  "context": "This criteria evaluates the correct use of LCEL chain composition to build a sequential text processing pipeline. The solver must use the pipe operator or equivalent chain composition method to connect three distinct Runnable steps rather than combining logic into a single function.",
+  "type": "weighted_checklist",
+  "capability_tested": "LCEL Sequential Chain Composition",
+  "checklist": [
+    {
+      "name": "Pipe operator usage",
+      "description": "The chain is constructed using the `|` pipe operator or `RunnableSequence` to connect multiple runnables, not by nesting calls or writing a single combined function.",
+      "max_score": 30
+    },
+    {
+      "name": "Three distinct steps",
+      "description": "Exactly three separate Runnable units are defined (strip step, uppercase step, append step), each encapsulating a single transformation.",
+      "max_score": 20
+    },
+    {
+      "name": "Correct output values",
+      "description": "All three test cases produce the correct output: whitespace stripped, then uppercased, then `\" [DONE]\"` appended.",
+      "max_score": 30
+    },
+    {
+      "name": "Invocation via invoke()",
+      "description": "The pipeline is invoked using the Runnable `.invoke()` method, not by calling each step manually.",
+      "max_score": 20
+    }
+  ]
+}

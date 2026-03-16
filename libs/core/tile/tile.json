@@ -1,0 +1,8 @@
+{
+  "name": "dev-team/langchain-core",
+  "version": "1.2.19",
+  "docs": "docs/index.md",
+  "describes": "pkg:pypi/langchain-core@1.2.19",
+  "summary": "langchain-core provides the foundational abstractions and interfaces for the LangChain ecosystem, including the Runnable/LCEL composable chain protocol, chat model and LLM base classes, message types, prompts, output parsers, tools, retrievers, embeddings, vector stores, callbacks, and tracing.",
+  "private": true
+}

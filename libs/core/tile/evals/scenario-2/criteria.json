@@ -1,0 +1,27 @@
+{
+  "context": "This criteria evaluates correct use of langchain-core's output parser classes to parse LLM text output into structured Python values. The solver must instantiate and use the appropriate parser classes rather than writing raw parsing logic.",
+  "type": "weighted_checklist",
+  "capability_tested": "Output Parsers",
+  "checklist": [
+    {
+      "name": "StrOutputParser used",
+      "description": "`StrOutputParser` is instantiated and its `.parse()` or `.invoke()` method is used in `parse_to_string`, not manual string operations.",
+      "max_score": 25
+    },
+    {
+      "name": "JsonOutputParser used",
+      "description": "`JsonOutputParser` (or `SimpleJsonOutputParser`) is instantiated and used in `parse_to_json`, handling both plain JSON and markdown-fenced JSON.",
+      "max_score": 30
+    },
+    {
+      "name": "CommaSeparatedListOutputParser used",
+      "description": "`CommaSeparatedListOutputParser` is instantiated and used in `parse_to_list`, not a manual split/strip approach.",
+      "max_score": 25
+    },
+    {
+      "name": "Correct return values",
+      "description": "All four test cases produce the expected output values with correct types (str, dict, list).",
+      "max_score": 20
+    }
+  ]
+}

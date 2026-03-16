@@ -1,0 +1,27 @@
+{
+  "context": "This criteria evaluates correct use of ChatPromptTemplate and MessagesPlaceholder to build structured chat prompts. The solver must declare the template with appropriate message types, use a placeholder for dynamic history injection, and correctly format the template with input variables.",
+  "type": "weighted_checklist",
+  "capability_tested": "ChatPromptTemplate - Chat Message Templates",
+  "checklist": [
+    {
+      "name": "ChatPromptTemplate usage",
+      "description": "A `ChatPromptTemplate` is constructed using `from_messages()` (or equivalent), not by manually building message lists.",
+      "max_score": 25
+    },
+    {
+      "name": "MessagesPlaceholder used",
+      "description": "A `MessagesPlaceholder` is used for the history variable, enabling dynamic injection of a message list.",
+      "max_score": 25
+    },
+    {
+      "name": "Correct message count and types",
+      "description": "With empty history, exactly 2 messages are returned (SystemMessage, HumanMessage). With 2 history messages, exactly 4 messages are returned in the correct order.",
+      "max_score": 30
+    },
+    {
+      "name": "Template variable substitution",
+      "description": "The `{product}` and `{issue}` variables are correctly substituted in the formatted messages.",
+      "max_score": 20
+    }
+  ]
+}

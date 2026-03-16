@@ -1,0 +1,27 @@
+{
+  "context": "This criteria evaluates correct use of RunnableWithFallbacks to build a resilient processing chain that tries a primary runnable and falls back to an alternative on failure. The solver must attach the fallback using the package's with_fallbacks() method rather than using try/except in a single function.",
+  "type": "weighted_checklist",
+  "capability_tested": "RunnableWithFallbacks - Error Recovery",
+  "checklist": [
+    {
+      "name": "with_fallbacks() usage",
+      "description": "The `.with_fallbacks()` method is called on the primary runnable to attach the fallback, producing a `RunnableWithFallbacks` instance.",
+      "max_score": 35
+    },
+    {
+      "name": "Primary and fallback are separate runnables",
+      "description": "The primary parser and the fallback parser are defined as two distinct `RunnableLambda` (or equivalent) runnables, not combined into one.",
+      "max_score": 20
+    },
+    {
+      "name": "Correct results for success cases",
+      "description": "The first three test cases return the correct integer values: `42`, `99`, and `123` respectively.",
+      "max_score": 25
+    },
+    {
+      "name": "Exception propagation",
+      "description": "When both primary and fallback fail (input `\"abc\"`), a `ValueError` is raised from the runnable invocation.",
+      "max_score": 20
+    }
+  ]
+}

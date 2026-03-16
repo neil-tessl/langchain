@@ -1,0 +1,27 @@
+{
+  "context": "This criteria evaluates correct use of RunnableWithMessageHistory to wrap a chain with automatic conversation history management. The solver must use the package's history wrapper with a proper session factory, configurable session IDs, and in-memory BaseChatMessageHistory storage.",
+  "type": "weighted_checklist",
+  "capability_tested": "RunnableWithMessageHistory - Conversation Memory",
+  "checklist": [
+    {
+      "name": "RunnableWithMessageHistory usage",
+      "description": "`RunnableWithMessageHistory` wraps the inner chain, receiving a `get_session_history` factory function that returns a `BaseChatMessageHistory` for a given session_id.",
+      "max_score": 30
+    },
+    {
+      "name": "InMemoryChatMessageHistory or equivalent",
+      "description": "An in-memory `BaseChatMessageHistory` implementation (e.g., `InMemoryChatMessageHistory` or a custom subclass) is used and keyed by session_id in the returned store dict.",
+      "max_score": 20
+    },
+    {
+      "name": "Session isolation",
+      "description": "Different session_ids maintain independent histories; a new session starts with empty history while an existing session accumulates messages across invocations.",
+      "max_score": 25
+    },
+    {
+      "name": "Config-based session selection",
+      "description": "Invocations pass `config={\"configurable\": {\"session_id\": ...}}` to select the appropriate history, as required by `RunnableWithMessageHistory`.",
+      "max_score": 25
+    }
+  ]
+}
